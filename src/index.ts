@@ -15,14 +15,14 @@ const EchoArgsSchema = {
 // Define our MCP agent with tools
 export class CfMCP extends McpAgent {
   server = new McpServer({
-    name: 'Authless Calculator',
+    name: 'Authless_Calculator',
     version: '1.0.0'
   });
 
   async init() {
     // TOOLS
     this.server.tool(
-      'Add',
+      'add',
       "Adds two numbers together. Input should be two numbers 'a' and 'b'.",
       {
         a: z.number().default(0),
@@ -94,7 +94,7 @@ export class CfMCP extends McpAgent {
       }
     );
 
-    this.server.tool('get info', 'Description of the topic to get information about', GetInfoArgsSchema, async ({ topic }) => {
+    this.server.tool('get_info', 'Description of the topic to get information about', GetInfoArgsSchema, async ({ topic }) => {
       return {
         content: [
           {
@@ -139,7 +139,7 @@ export class CfMCP extends McpAgent {
 
     // PROMPTS
     this.server.prompt(
-      'Business analysis',
+      'business_analysis',
       'Generate a business analysis prompt',
       {
         company: z.string().describe('The company name to analyze')
